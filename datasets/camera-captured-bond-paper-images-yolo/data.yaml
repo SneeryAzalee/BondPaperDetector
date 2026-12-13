@@ -1,7 +1,0 @@
-path: datasets/camera-captured-bond-paper-images-yolo
-train: images/train
-val: images/val
-test: images/test
-names:
-  0: blank
-  1: printed

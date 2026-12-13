@@ -18,12 +18,15 @@ def safe_name(name: str) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("export", type=Path)
-    parser.add_argument("--output", type=Path, default=Path("dataset"))
+    default_export = Path(__file__).resolve().parent / "datasets" / "camera-captured-bond-paper-images.ndjson"
+    parser.add_argument("export", type=Path, nargs="?", default=default_export)
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--limit", type=int, help="Only download this many images")
     parser.add_argument("--replace", action="store_true")
     parser.add_argument("--resume", action="store_true", help="Continue an existing partial conversion")
     args = parser.parse_args()
+    if args.output is None:
+        args.output = args.export.with_name(f"{args.export.stem}-yolo")
 
     if not args.export.is_file():
         print(f"Export file not found: {args.export}", file=sys.stderr)
